@@ -1,0 +1,558 @@
+{% schema %}
+{
+  "name": "Comparison Chart",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Scientific Results"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Compare our product performance against standard alternatives with clear, data-driven metrics.</p>"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "*Results based on internal laboratory testing compared to leading competitors."
+    },
+    {
+      "type": "header",
+      "content": "Chart Labels"
+    },
+    {
+      "type": "text",
+      "id": "label_a",
+      "label": "Dataset A Label",
+      "default": "Regular"
+    },
+    {
+      "type": "text",
+      "id": "label_b",
+      "label": "Dataset B Label",
+      "default": "Our Product"
+    },
+    {
+      "type": "header",
+      "content": "Styling"
+    },
+    {
+      "type": "color",
+      "id": "color_a",
+      "label": "Dataset A Color",
+      "default": "#9ca3af"
+    },
+    {
+      "type": "color",
+      "id": "color_b",
+      "label": "Dataset B Color",
+      "default": "#059669"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f9fafb"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#111827"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animation",
+      "label": "Enable Animation",
+      "default": true
+    },
+
+    {
+      "type": "header",
+      "content": "Extra Bullet Points"
+    },
+    {
+      "type": "text",
+      "id": "points_heading",
+      "label": "Bullet Title",
+      "default": "Why Our Bamboo Tissue Performs Better"
+    },
+    {
+      "type": "text",
+      "id": "point_1",
+      "label": "Point 1",
+      "default": "Lab Tested Quality"
+    },
+    {
+      "type": "text",
+      "id": "point_2",
+      "label": "Point 2",
+      "default": "100% Bamboo Fiber"
+    },
+    {
+      "type": "text",
+      "id": "point_3",
+      "label": "Point 3",
+      "default": "No Chlorine / No Harsh Chemicals"
+    },
+    {
+      "type": "text",
+      "id": "point_4",
+      "label": "Point 4",
+      "default": "Eco-Certified Material"
+    },
+    {
+      "type": "text",
+      "id": "point_5",
+      "label": "Point 5",
+      "default": "Safe for Home & Commercial Use"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bar",
+      "name": "Comparison Bar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Bar Label",
+          "default": "Durability"
+        },
+        {
+          "type": "range",
+          "id": "value_a",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Value A (%)",
+          "default": 45
+        },
+        {
+          "type": "range",
+          "id": "value_b",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Value B (%)",
+          "default": 92
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Chart",
+      "blocks": [
+        {
+          "type": "bar",
+          "settings": {
+            "label": "Performance",
+            "value_a": 40,
+            "value_b": 85
+          }
+        },
+        {
+          "type": "bar",
+          "settings": {
+            "label": "Efficiency",
+            "value_a": 55,
+            "value_b": 90
+          }
+        },
+        {
+          "type": "bar",
+          "settings": {
+            "label": "Longevity",
+            "value_a": 30,
+            "value_b": 95
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<section id="ComparisonChart-{{ section.id }}" class="comparison-chart-section">
+  <div class="comparison-chart-container">
+    <div class="comparison-chart-content">
+      {% if section.settings.heading != blank %}
+        <h2 class="comparison-chart-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <div class="comparison-chart-description">{{ section.settings.description }}</div>
+      {% endif %}
+      {% if section.settings.disclaimer != blank %}
+        <p class="comparison-chart-disclaimer">{{ section.settings.disclaimer }}</p>
+      {% endif %}
+      {% if section.settings.points_heading != blank %}
+        <h4 class="comparison-points-heading">
+          {{ section.settings.points_heading }}
+        </h4>
+      {% endif %}
+
+      <div class="comparison-extra-points">
+        {% if section.settings.point_1 != blank %}
+          <div class="extra-point">✔ {{ section.settings.point_1 }}</div>
+        {% endif %}
+        {% if section.settings.point_2 != blank %}
+          <div class="extra-point">✔ {{ section.settings.point_2 }}</div>
+        {% endif %}
+        {% if section.settings.point_3 != blank %}
+          <div class="extra-point">✔ {{ section.settings.point_3 }}</div>
+        {% endif %}
+        {% if section.settings.point_4 != blank %}
+          <div class="extra-point">✔ {{ section.settings.point_4 }}</div>
+        {% endif %}
+        {% if section.settings.point_5 != blank %}
+          <div class="extra-point">✔ {{ section.settings.point_5 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="comparison-chart-graph">
+      <div class="comparison-chart-legend">
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: {{ section.settings.color_a }};"></span>
+          <span class="legend-label">{{ section.settings.label_a }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color" style="background-color: {{ section.settings.color_b }};"></span>
+          <span class="legend-label">{{ section.settings.label_b }}</span>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="chart-grid">
+          <div class="grid-line"><span>0%</span></div>
+          <div class="grid-line"><span>25%</span></div>
+          <div class="grid-line"><span>50%</span></div>
+          <div class="grid-line"><span>75%</span></div>
+          <div class="grid-line"><span>100%</span></div>
+        </div>
+
+        <div class="chart-bars">
+          {% for block in section.blocks %}
+            <div class="chart-row" {{ block.shopify_attributes }}>
+              <div class="chart-row-label">{{ block.settings.label }}</div>
+              <div class="chart-row-bars">
+                <div class="bar-container">
+                  <div
+                    class="bar bar-a"
+                    data-value="{{ block.settings.value_a }}"
+                    style="background-color: {{ section.settings.color_a }}; width: {% if section.settings.enable_animation %}0%{% else %}{{ block.settings.value_a }}%{% endif %};"
+                  >
+                    <span class="bar-value">{{ block.settings.value_a }}%</span>
+                  </div>
+                </div>
+                <div class="bar-container">
+                  <div
+                    class="bar bar-b"
+                    data-value="{{ block.settings.value_b }}"
+                    style="background-color: {{ section.settings.color_b }}; width: {% if section.settings.enable_animation %}0%{% else %}{{ block.settings.value_b }}%{% endif %};"
+                  >
+                    <span class="bar-value">{{ block.settings.value_b }}%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+      #ComparisonChart-{{ section.id }} {
+        background-color: {{ section.settings.bg_color }};
+        color: {{ section.settings.text_color }};
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      .comparison-chart-container {
+        max-width: 1420px;
+        margin: 0 auto;
+        padding: 0 10px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 990px) {
+        .comparison-chart-container {
+          grid-template-columns: 1fr 1.4fr;
+          gap: 80px;
+        }
+      }
+
+      .comparison-chart-heading {
+        font-size: clamp(1.75rem, 5vw, 48px);
+        font-weight: 800;
+        margin: 0 0 1.5rem 0;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: inherit;
+      }
+
+      .comparison-chart-description {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .comparison-chart-description p {
+        margin: 0 0 1rem 0;
+      }
+
+      .comparison-chart-disclaimer {
+        font-size: 16px;
+        line-height: 1.4;
+        font-style: italic;
+        opacity: 0.8;
+        margin: 0;
+      }
+
+      .comparison-chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .legend-color {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+
+      .chart-wrapper {
+        position: relative;
+        padding-bottom: 30px;
+      }
+
+      .chart-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .grid-line {
+        position: relative;
+        height: 100%;
+        width: 1px;
+        background: rgba(0,0,0,0.08);
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .grid-line span {
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.7rem;
+        font-weight: 600;
+        opacity: 0.4;
+        white-space: nowrap;
+      }
+
+      .chart-bars {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .chart-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .chart-row-label {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .chart-row-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bar-container {
+        width: 100%;
+        height: 28px;
+        background: rgba(0,0,0,0.05);
+        border-radius: {{ section.settings.border_radius }}px;
+        overflow: hidden;
+      }
+
+      .bar {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 12px;
+        transition: width 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        border-radius: {{ section.settings.border_radius }}px;
+        min-width: 40px;
+      }
+
+      .bar-value {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      }
+
+      @media (max-width: 989px) {
+        .comparison-chart-container {
+          gap: 50px;
+        }
+        .comparison-chart-content {
+          text-align: center;
+        }
+        .comparison-chart-legend {
+          justify-content: center;
+        }
+        .comparison-chart-description {
+          max-width: 600px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      .comparison-points-heading {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+      .comparison-extra-points {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .extra-point {
+      font-size: 16px;
+      font-weight: 400;
+      opacity: 0.90;
+    }
+</style>
+
+<script>
+  (function() {
+    const initChart = () => {
+      const section = document.querySelector('#ComparisonChart-{{ section.id }}');
+      if (!section) return;
+
+      const bars = section.querySelectorAll('.bar');
+      const enableAnimation = {{ section.settings.enable_animation | json }};
+
+      if (!enableAnimation) {
+        bars.forEach(bar => {
+          bar.style.width = bar.getAttribute('data-value') + '%';
+        });
+        return;
+      }
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            bars.forEach((bar, index) => {
+              const value = bar.getAttribute('data-value');
+              setTimeout(() => {
+                bar.style.width = value + '%';
+              }, index * 80);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      observer.observe(section);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initChart);
+    } else {
+      initChart();
+    }
+
+    document.addEventListener('shopify:section:load', initChart);
+  })();
+</script>
